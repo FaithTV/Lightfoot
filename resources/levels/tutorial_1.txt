@@ -1,0 +1,21 @@
+wwwwwwwwwwwwwwwwww
+w    w           w
+w s  w      l    w
+w    w           w
+w    wwwww  wwwwww
+w                w
+w                w
+w         g      w
+w e              w
+wwwwwwwwwwwwwwwwww
+---
+# Tutorial 1: one guard who never looks away from the doorway. A coin is the
+# only way past: thrown near him, he walks over to check it and looks around
+# there, facing away from the doorway.
+route: face=up
+loot: Golden Idol
+coins: 3
+music: sneaky_quirky_a
+par: 45
+hint: He won't take his eyes off the doorway. Hold {throw} to aim a coin near him, let go to throw.
+hint: While he checks the noise, sneak past (hold {sneak}). Walk over coins to pick them up. {interact}: take the idol.

@@ -1,0 +1,34 @@
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+w        wc                  w     w
+w e      w                   w G   w
+w        d A  g            B d     w
+w        w                   w     w
+w        w  wwwwww  wwwwwww  w     w
+w        w                   w     w
+w        w                   w     w
+w        w D            g  C w     w
+w        w                   w g   w
+wwwwdwwwww  wwwwww  wwwwwww  w   l w
+w        w                   w     w
+w        w                   w     w
+w        w E    g          F w     w
+w        w                   w     w
+w  s     d  wwwwww  wwwwwww  w     w
+w        w                   d     w
+w        w                   w H   w
+w        w                   w     w
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+---
+# Bank 2: Deposit Boxes. A proper music box now, louder (3x): a walking step
+# carries about 7 tiles, so it's heard across the aisles through the gaps
+# in the racks.
+# Guards 1-3 walk the aisles between the racks.
+route: A B
+route: C D
+route: E F
+# Guard 4 walks the vault, up and down past the music box.
+route: G H
+loot: Music Box noise=3 size=1
+par: 120
+coins: 4
+music: sneaky_quirky_b

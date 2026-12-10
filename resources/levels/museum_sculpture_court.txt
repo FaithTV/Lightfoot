@@ -1,0 +1,34 @@
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+w    w                       w    cw
+w    w  Ag                B  w     w
+w    w    ww    ww    ww     w  l  w
+w    w    ww    ww    ww     w     w
+w    d                       d     w
+w    w                       w     w
+w    w    ww    ww    ww     wwwwwww
+w    w    ww    ww    ww     w     w
+w    w  D                gC  w     w
+w    w                       w     w
+w    wwwwwwwwdwwwwwwwwdwwwwwww     w
+w                   c              w
+w                                  w
+wwwwwdwwwwwwwwwwwwwwwwwwwwwwwwwwdwww
+w         w                w       w
+w  s      w E     g      F w       w
+w         d                d       w
+w  e      w                w       w
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+---
+# Museum: Sculpture Court. The bust slows you to 0.65 (the Museum's levels
+# get slower each time), and the exit is back where you came in.
+# Guards 1 and 2 circle the court's plinths, half a lap apart.
+route: A B C D
+route: C D A B
+# Guard 3 walks the entrance hall, the short way from the lobby to the exit.
+route: E F
+# Back to the lobby with the bust: the long way round through the service
+# corridor, past the corridor camera, or round through the hall.
+loot: Bronze Bust speed=0.65 size=1.2
+par: 110
+coins: 3
+music: sneaky_quirky_a

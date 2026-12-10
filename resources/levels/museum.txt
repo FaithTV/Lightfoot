@@ -1,0 +1,35 @@
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+w         w             w          w
+w      G  w A    g    B w     l    w
+w  ww     w   ww   ww   w          w
+w  ww     w   ww   ww   w          w
+w         d             wwwwwdwwwwww
+w         w                       cw
+wwwwdwwwwww D         C            w
+w                                  w
+w     ww     ww     ww     ww      w
+w     ww     ww     ww     ww      w
+w E                              F w
+w                g             I   w
+w                                  w
+wwwwwwwwwdwwwwwwwdwwwwwwwwdwwwwwwwww
+w          w   ww       w          w
+w          w   wwH    g w          w
+w s        w       ww   d        e w
+w          w       ww   w          w
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+---
+# Museum: overlapping patrols and one camera.
+# Guard 1 loops the Sculpture Hall and the hall's north side.
+route: A B C D
+# Guard 2 sweeps the main hall end to end.
+route: E F
+# Guard 3 wanders West Gallery -> Storage -> the hall's east end, crossing
+# both other patrols on the way.
+route: G H I
+# The Museum's levels all slow you down with the loot, which gets bigger and
+# heavier each time (0.8, 0.65, then half speed). This one is the gentle start.
+loot: Ming Vase speed=0.8 size=0.8
+coins: 4
+music: sneaky_quirky_a
+par: 100

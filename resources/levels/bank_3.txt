@@ -1,0 +1,37 @@
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+w      wc                   w      w
+w      w Ag               B w      w
+w      w                    w E g  w
+w      d                    w      w
+w g    w     wwwwdwwwww     w      w
+w      w     w        w     w      w
+w      w     w      l w     w    F w
+w      w     w        w     w      w
+wwwdwwww     w        w     d      w
+w      w     w   g    w     w      w
+w      w     w        w     w      w
+w      w     w        w     wwwdwwww
+w      w     w        w     w      w
+w      w     wwwwdwwwww     w      w
+w      d                    w      w
+w  s   w                    w   e  w
+w      w D               gC w      w
+w      w                   cw      w
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+---
+# Bank 3: Main Vault. A full-sized grand music box, the loudest (4x): a walking step
+# carries 10 tiles, a sprint over 20. You'll sneak the whole way out.
+# Guards 1 and 5 circle the vault, half a lap apart.
+route: A B C D
+# Guard 2 walks the east offices, between the vault floor and the exit.
+route: E F
+# Guard 3 sits in the guard room, watching the top door.
+route: face=right
+# Guard 4 stands inside the vault, turning to watch one door, then the other.
+# Opening either is a noise he'll come to check.
+route: face=down,up
+route: C D A B
+loot: Grand Music Box noise=4 size=1.6
+par: 150
+coins: 4
+music: sneaky_quirky_b

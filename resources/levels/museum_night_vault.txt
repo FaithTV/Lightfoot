@@ -1,0 +1,36 @@
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+w                      w   w       w
+w e                    w   w G     w
+w       ww    ww       w   w     H w
+w       ww    ww       w   w       w
+w    A      g       B  w g w       w
+w                      w   w  ww   w
+wwwwdwwwwwwwwwwdwwwwwwww   w  ww   w
+w                      w   w       w
+w  C                D  w   w       w
+w         g            d   d    l cw
+w  F                E  w   w       w
+w                      w   w  ww   w
+wwwwwwwwdwwwwwwwwwdwwwww   w  ww   w
+w          w          cw   w       w
+w          w           w   w       w
+w  s       d           w   w       w
+w          w           w   w J g I w
+w          w           w   w       w
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+---
+# Museum: Night Vault. The gold sarcophagus is the heaviest thing in the
+# museum (half speed), and the guards are close enough to hear each other's alerts.
+# Guard 1 walks the office, between you and the exit.
+route: A B
+# Guard 2 is a sentry in the east corridor, looking down at both doors.
+# The camera on the vault's east wall sweeps across the sarcophagus.
+route: face=down
+# Guard 3 loops the main hall.
+route: C D E F
+# Guard 4 loops the vault round its plinths.
+route: G H I J
+loot: Gold Sarcophagus heavy size=1.8
+par: 140
+coins: 4
+music: sneaky_quirky_a

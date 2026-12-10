@@ -1,0 +1,36 @@
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+w           w         cw           w
+w  A g    B w    l     w           w
+w           w  w    w  w           w
+w           d  w    w  d           w
+w           w          w  C   g  D w
+w           w          w           w
+w           wwwwwdwwwwww           w
+w           w          w           w
+wwwwwwdwwwwww E   g  F wwwwwwdwwwwww
+w           w          w           w
+w           w          w           w
+w           w  wwwwww  w           w
+w           w          w           w
+w           w          w           w
+w           d          d           w
+w  s        w          w         e w
+w           w H      G w           w
+w           w          w           w
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+---
+# Bank 1: Teller Hall. The Bank's levels are all about music boxes, bigger and
+# louder each level. Here it's a little musical trinket: walking steps carry
+# twice as far. Sneaking is silent, and closed doors stop sound.
+# Guard 1 walks the records office (the quiet way to the vault).
+route: A B
+# Guard 2 walks the manager's office, next to the vault's east door.
+route: C D
+# Guard 3 circles the teller counter.
+route: E F G H
+loot: Musical Trinket noise=2 size=0.7
+par: 100
+coins: 3
+music: sneaky_quirky_b
+hint: The trinket tinkles: walking with it is heard twice as far. Hold {sneak} to stay silent.
+hint: Closed doors stop sound. Shut them behind you.
