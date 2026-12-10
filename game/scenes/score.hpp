@@ -1,8 +1,8 @@
 #pragma once
 #include <string>
 
-// Scoring a run, and the best score for each level (saved to scores.cfg next
-// to the exe, one "level path=points time rating" line per level).
+// Scoring a run, and the best score for each level (saved to scores.cfg in
+// %APPDATA%/Lightfoot, one "level path=points time rating" line per level).
 //
 // A run starts at score_base points. Every guard or camera that goes "?" costs
 // score_suspicion_cost, every "!" (a chase or a camera alarm) costs

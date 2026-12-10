@@ -3,12 +3,14 @@
 #include <string>
 #include "game_parameters.hpp"
 #include "music.hpp"
+#include "platform.hpp"
 #include "scenes.hpp"
 #include "settings.hpp"
 
 using param = Parameters;
 
 int main() {
+  Platform::use_exe_folder(); // resources/ sits next to the exe
   try {
     // GameSystem calls load() on each scene when it becomes active.
     Scenes::menu = std::make_shared<MenuScene>();
@@ -20,10 +22,10 @@ int main() {
                       param::time_step, true);
     Music::shutdown(); // let go of the music stream before everything static gets torn down
   } catch (const std::exception &e) {
-    std::cerr << "Fatal error: " << e.what() << std::endl;
+    Platform::show_error(e.what());
     return 1;
   } catch (const std::string &e) { // LevelSystem throws std::string
-    std::cerr << "Fatal error: " << e << std::endl;
+    Platform::show_error(e);
     return 1;
   }
   return 0;

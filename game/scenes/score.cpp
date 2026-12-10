@@ -1,5 +1,6 @@
 #include "score.hpp"
 #include "game_parameters.hpp"
+#include "platform.hpp"
 #include <algorithm>
 #include <cmath>
 #include <fstream>
@@ -10,7 +11,7 @@
 using param = Parameters;
 
 namespace {
-const char *file_name = "scores.cfg";
+const char *file_name = "scores.cfg"; // in %APPDATA%/Lightfoot (see Platform::save_file)
 std::map<std::string, Score::Best> bests;
 bool loaded = false;
 
@@ -18,7 +19,7 @@ void load() {
   if (loaded)
     return;
   loaded = true;
-  std::ifstream in(file_name);
+  std::ifstream in(Platform::save_file(file_name));
   std::string line;
   while (std::getline(in, line)) {
     if (!line.empty() && line.back() == '\r')
@@ -34,7 +35,7 @@ void load() {
 }
 
 void save() {
-  std::ofstream out(file_name);
+  std::ofstream out(Platform::save_file(file_name));
   if (!out) {
     std::cerr << "Couldn't save " << file_name << "\n";
     return;

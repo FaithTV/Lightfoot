@@ -1,13 +1,14 @@
 #include "settings.hpp"
 #include "controls.hpp"
 #include "game_system.hpp"
+#include "platform.hpp"
 #include <fstream>
 #include <iostream>
 #include <sstream>
 #include <string>
 
 namespace {
-const char *file_name = "settings.cfg";
+const char *file_name = "settings.cfg"; // in %APPDATA%/Lightfoot (see Platform::save_file)
 
 std::string mode_name(VideoSettings::WindowMode m) {
   switch (m) {
@@ -19,7 +20,7 @@ std::string mode_name(VideoSettings::WindowMode m) {
 }
 
 void Settings::load() {
-  std::ifstream in(file_name);
+  std::ifstream in(Platform::save_file(file_name));
   if (!in)
     return; // first run: defaults
   VideoSettings video = GameSystem::get_video();
@@ -56,7 +57,7 @@ void Settings::load() {
 }
 
 void Settings::save() {
-  std::ofstream out(file_name);
+  std::ofstream out(Platform::save_file(file_name));
   if (!out) {
     std::cerr << "Couldn't save " << file_name << "\n";
     return;

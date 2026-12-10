@@ -1,7 +1,7 @@
 #pragma once
 
 // Player settings saved between runs: the graphics options and the control
-// bindings. They live in settings.cfg next to the exe, as plain "name=value"
+// bindings. They live in settings.cfg in %APPDATA%/Lightfoot, as plain "name=value"
 // lines, so they're easy to read or delete by hand. Anything missing or broken
 // in the file just keeps its default.
 namespace Settings {

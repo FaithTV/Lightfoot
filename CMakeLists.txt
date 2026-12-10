@@ -1,5 +1,5 @@
-cmake_minimum_required(VERSION 3.11)
-project(lightfoot)
+cmake_minimum_required(VERSION 3.16)
+project(lightfoot VERSION 1.0.0)
 # Require modern C++
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -76,6 +76,31 @@ set_target_properties(lightfoot
     ${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/$(Configuration)
 )
 add_dependencies(lightfoot copy_resources copy_openal)
+
+#### Release build: what ships ####
+# No console window (the game reports fatal errors in a message box instead),
+# still starting at main().
+target_link_options(lightfoot PRIVATE $<$<CONFIG:Release>:/SUBSYSTEM:WINDOWS /ENTRY:mainCRTStartup>)
+# The Visual C++ runtime DLLs (msvcp140, vcruntime140...) go next to the exe, so
+# the game runs on a PC that has never had Visual Studio or the redistributable.
+if(MSVC AND CMAKE_BUILD_TYPE STREQUAL "Release")
+  set(CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS_SKIP TRUE) # just find them, we copy them ourselves
+  include(InstallRequiredSystemLibraries)
+  add_custom_command(TARGET lightfoot POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS} "${OUTPUT_DIRECTORY}")
+endif()
+
+#### Installer (optional): one setup .exe made with Inno Setup 6 ####
+# cmake --build --preset x64-release --target installer  ->  installer/output/
+find_program(INNO_SETUP_COMPILER ISCC
+    PATHS "$ENV{ProgramFiles\(x86\)}/Inno Setup 6" "$ENV{ProgramFiles}/Inno Setup 6" "$ENV{LOCALAPPDATA}/Programs/Inno Setup 6")
+if(INNO_SETUP_COMPILER AND CMAKE_BUILD_TYPE STREQUAL "Release")
+  add_custom_target(installer
+      COMMAND "${INNO_SETUP_COMPILER}" /Q "/DAppVersion=${PROJECT_VERSION}" lightfoot.iss
+      WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/installer"
+      DEPENDS lightfoot
+      COMMENT "Building the Lightfoot installer")
+endif()
 
 #### Asset tools (optional, not built by default) ####
 # Re-encodes WAV as Ogg Vorbis with SFML's encoder (music; see tools/wav_to_ogg.cpp).
